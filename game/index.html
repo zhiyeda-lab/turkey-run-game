@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gobble Run — The Great Thanksgiving Escape</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage"></div>
+
+<!-- HUD: score, distance, feathers, zone and the farmer-danger meter -->
+<div id="hud" class="hidden">
+  <div class="hud-left">
+    <div class="hud-label">SCORE</div>
+    <div id="hud-score" class="hud-value">0</div>
+  </div>
+  <div class="hud-center">
+    <div id="hud-zone" class="hud-zone">🌾 THE FARMYARD</div>
+    <div id="hud-distance" class="hud-distance">0 / 900 m</div>
+    <div id="danger"><div id="danger-fill"></div><span>FARMER</span></div>
+  </div>
+  <div class="hud-right">
+    <div class="hud-label">FEATHERS</div>
+    <div id="hud-feathers" class="hud-value">🪶🪶🪶</div>
+  </div>
+</div>
+<div id="toast" class="hidden"></div>
+
+<!-- Title screen -->
+<div id="screen-title" class="screen">
+  <div class="panel">
+    <div class="emoji-hero">🦃💨</div>
+    <h1>GOBBLE RUN</h1>
+    <p class="tagline">The Great Thanksgiving Escape</p>
+    <p class="story">Dinner is at six. You are the dinner.<br>
+    Sprint from the farmyard, through the kitchen, and out the back door —
+    while the farmer, carving fork in hand, tries to close the gap.</p>
+    <div class="controls">
+      <span>⬅️ ➡️ / A D — switch lane</span>
+      <span>⬆️ / SPACE — jump the carving knives</span>
+      <span>⬇️ / S — duck the hanging cleavers</span>
+      <span>🖱️ tap or swipe works too</span>
+    </div>
+    <p class="tips">Dodge the ovens. Grab corn 🌽 to catch your breath.<br>
+    Reach <b>900 m</b> and you are free. Lose all 3 feathers, and… 🍗</p>
+    <button id="btn-start" class="big-btn">RUN, TURKEY, RUN!</button>
+  </div>
+</div>
+
+<!-- Caught screen -->
+<div id="screen-caught" class="screen hidden">
+  <div class="panel">
+    <div class="emoji-hero">🍗</div>
+    <h1>CAUGHT!</h1>
+    <p class="story">The farmer's fork finds its mark.<br>See you at dinner… as the guest of honour.</p>
+    <p id="caught-stats" class="stats"></p>
+    <button id="btn-again-caught" class="big-btn">TRY AGAIN</button>
+  </div>
+</div>
+
+<!-- Escaped screen -->
+<div id="screen-escaped" class="screen hidden">
+  <div class="panel">
+    <div class="emoji-hero">🌅🦃🎉</div>
+    <h1>YOU ESCAPED!</h1>
+    <p class="story">Out the back door and into the sunset —<br>this turkey is nobody's dinner.</p>
+    <p id="escaped-stats" class="stats"></p>
+    <button id="btn-again-escaped" class="big-btn">RUN AGAIN</button>
+  </div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="src/config.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/turkey.js"></script>
+<script src="src/farmer.js"></script>
+<script src="src/world.js"></script>
+<script src="src/input.js"></script>
+<script src="src/hud.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>

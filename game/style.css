@@ -1,0 +1,199 @@
+/* Gobble Run — page, HUD and screen styling. Warm autumn colours,
+   big readable type: the screenshots must read at a glance. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #f7b267;
+  font-family: 'Trebuchet MS', 'Segoe UI', Verdana, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#stage, #stage canvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+}
+
+.hidden { display: none !important; }
+
+/* --- HUD --- */
+#hud {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 14px 22px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.hud-left, .hud-right {
+  background: rgba(43, 24, 8, 0.72);
+  border-radius: 12px;
+  padding: 8px 16px;
+  min-width: 130px;
+  text-align: center;
+}
+
+.hud-label {
+  color: #ffd54f;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.hud-value {
+  color: #fff8e1;
+  font-size: 30px;
+  font-weight: bold;
+  line-height: 1.1;
+}
+
+.hud-center { text-align: center; }
+
+.hud-zone {
+  color: #fff8e1;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.55);
+}
+
+.hud-distance {
+  color: #fff8e1;
+  font-size: 24px;
+  font-weight: bold;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.55);
+}
+
+/* The farmer-danger meter: drains as he closes in. */
+#danger {
+  position: relative;
+  width: 240px;
+  height: 20px;
+  margin: 6px auto 0;
+  background: rgba(43, 24, 8, 0.72);
+  border: 2px solid rgba(255, 248, 225, 0.8);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#danger-fill {
+  height: 100%;
+  width: 64%;
+  background: #7cb342;
+  transition: width 0.2s linear;
+}
+
+#danger span {
+  position: absolute;
+  inset: 0;
+  color: #fff8e1;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  line-height: 18px;
+  text-align: center;
+}
+
+#danger.panic { animation: panicflash 0.4s infinite alternate; }
+@keyframes panicflash {
+  from { border-color: rgba(255,248,225,0.8); }
+  to   { border-color: #d62828; }
+}
+
+#toast {
+  position: fixed;
+  top: 24%;
+  left: 0; right: 0;
+  text-align: center;
+  color: #fff8e1;
+  font-size: 34px;
+  font-weight: bold;
+  text-shadow: 0 3px 10px rgba(0,0,0,0.6);
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* --- Screens --- */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(43, 24, 8, 0.45);
+  z-index: 10;
+}
+
+.panel {
+  background: linear-gradient(160deg, #fff8e1, #ffe0b2);
+  border: 5px solid #8a5a2b;
+  border-radius: 22px;
+  box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+  max-width: 620px;
+  width: calc(100% - 48px);
+  padding: 30px 40px 34px;
+  text-align: center;
+  color: #4a2c10;
+}
+
+.emoji-hero { font-size: 54px; }
+
+.panel h1 {
+  font-size: 52px;
+  letter-spacing: 3px;
+  color: #b84a39;
+  margin: 4px 0 0;
+}
+
+.tagline {
+  font-size: 19px;
+  font-style: italic;
+  color: #8a5a2b;
+  margin-bottom: 12px;
+}
+
+.story { font-size: 16.5px; line-height: 1.45; }
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 14px 0 10px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #6d4423;
+}
+
+.tips { font-size: 14.5px; color: #6d4423; }
+
+.stats {
+  font-size: 19px;
+  font-weight: bold;
+  color: #8a5a2b;
+  margin: 14px 0 4px;
+}
+
+.big-btn {
+  margin-top: 18px;
+  background: #d62828;
+  color: #fff8e1;
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 38px;
+  font-size: 21px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #8f1d1d, 0 10px 22px rgba(0,0,0,0.3);
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+
+.big-btn:hover { transform: translateY(-2px); }
+.big-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #8f1d1d; }

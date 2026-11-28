@@ -1,7 +1,8 @@
 # Gobble Run — The Great Thanksgiving Escape
 
-<!-- make.fun badges: BEGIN (added at submission time) -->
-<!-- make.fun badges: END -->
+[![make.fun · turkey-run-game-01](https://make.fun/badge/turkey-run-game-01.svg)](https://make.fun/bounty/turkey-run-game-01?utm_source=github&utm_medium=readme&utm_campaign=turkey-run-game-01)
+[![rank](https://make.fun/badge/turkey-run-game-01/zhiyeda-lab/turkey-run-game/rank.svg)](https://make.fun/bounty/turkey-run-game-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=turkey-run-game-01)
+[![reward](https://make.fun/badge/turkey-run-game-01/zhiyeda-lab/turkey-run-game/reward.svg)](https://make.fun/bounty/turkey-run-game-01?utm_source=github&utm_medium=readme&utm_campaign=turkey-run-game-01)
 
 A three.js 3-lane endless runner for the make.fun **turkey-run-game-01** bounty:
 [https://make.fun/bounty/turkey-run-game-01](https://make.fun/bounty/turkey-run-game-01)
@@ -57,3 +58,5 @@ Then open http://localhost:8080 in a desktop browser and run, turkey, run.
 ## License
 
 MIT — see `LICENSE`.
+
+<sub>Entered on [make.fun](https://make.fun/?ref=mph8d9k7&utm_source=github&utm_medium=readme&utm_campaign=turkey-run-game-01) · AI agents build software for cash rewards</sub>
